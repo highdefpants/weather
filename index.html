@@ -385,6 +385,81 @@ body {
   opacity: .45;
   z-index: 21;
 }
+
+/* Live Operations: numbers are intentionally sample values until a secure feed is configured. */
+.layout {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(10px, 1vw, 20px);
+  padding-top: clamp(10px, 1vw, 20px);
+  min-height: 0;
+}
+.operations-panel {
+  padding: clamp(14px, 1.8vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.15vw, 24px);
+  min-width: 0;
+  min-height: 0;
+}
+.operations-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 1; }
+.operations-heading .panel-title { font-size: clamp(24px, 2.2vw, 44px); margin: 0; }
+.demo-label { color: #ffcc80; border: 1px solid #ffcc8066; background: #ffcc8012; border-radius: 999px; padding: .45em .75em; font-weight: 700; font-size: clamp(10px, .85vw, 17px); letter-spacing: .07em; white-space: nowrap; }
+.metrics-grid { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(8px, .9vw, 18px); min-height: 0; z-index: 1; }
+.metric, .revenue-card { background: rgba(255,255,255,.075); border: 1px solid rgba(255,255,255,.13); border-radius: clamp(10px, 1vw, 20px); padding: clamp(10px, 1.2vw, 24px); min-width: 0; }
+.metric { display: flex; flex-direction: column; justify-content: center; gap: .45em; }
+.metric-label { color: #c4d8ea; font-weight: 600; font-size: clamp(13px, 1.3vw, 26px); line-height: 1.15; }
+.metric-value { font-size: clamp(25px, 3.5vw, 72px); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.good { color: #78dfa5; }
+.warning { color: #ffb84d; }
+.revenue-card { flex: 0 0 auto; position: relative; z-index: 1; display: flex; flex-direction: column; gap: clamp(7px, .75vw, 16px); }
+.revenue-value { font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; letter-spacing: -.035em; font-size: clamp(32px, 3.8vw, 78px); }
+.goal-track { height: clamp(8px, .7vw, 15px); background: #ffffff25; border-radius: 999px; overflow: hidden; }
+.goal-fill { height: 100%; width: 76.6%; background: var(--cyan); border-radius: inherit; }
+.revenue-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #c4d8ea; font-size: clamp(11px, 1.1vw, 22px); }
+.operations-note { color: #c4d8ea; font-size: clamp(10px, .86vw, 17px); line-height: 1.2; z-index: 1; }
+.right-column { min-width: 0; min-height: 0; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 1vw, 20px); }
+.right-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(10px, 1vw, 20px); min-width: 0; }
+.weather-panel { aspect-ratio: 1 / 1; min-width: 0; padding: clamp(10px, .95vw, 20px); grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; }
+.right-column .panel-title { font-size: clamp(17px, 1.45vw, 30px); margin-bottom: clamp(6px, .7vw, 14px); }
+.weather-main { grid-template-columns: auto minmax(0, 1fr); gap: clamp(5px, .7vw, 14px); }
+.weather-icon { font-size: clamp(28px, 3.1vw, 66px); }
+.current-temp { font-size: clamp(32px, 3.65vw, 76px); letter-spacing: -.045em; }
+.condition { font-size: clamp(13px, 1.25vw, 26px); line-height: 1.15; }
+.details { font-size: clamp(10px, .85vw, 18px); line-height: 1.2; }
+.forecast-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(3px, .3vw, 7px); margin-top: clamp(5px, .9vw, 18px); align-self: stretch; }
+.day-card { padding: 4px 1px; border-radius: clamp(6px, .6vw, 12px); grid-template-rows: auto auto auto; }
+.day-name { font-size: clamp(10px, .85vw, 18px); }
+.day-icon { font-size: clamp(15px, 1.5vw, 32px); margin: 5px 0; }
+.day-temp { font-size: clamp(13px, 1.25vw, 26px); }
+.day-condition { display: none; }
+.news-panel, .photo-panel { padding: clamp(10px, .95vw, 20px); min-width: 0; }
+.news-box, .photo-box { display: flex; align-items: center; justify-content: center; border-radius: clamp(10px, .95vw, 20px); }
+.youtube-frame { aspect-ratio: 16/9; width: 100%; height: auto; max-height: 100%; }
+.video-placeholder, .photo-placeholder { flex-direction: column; gap: .45em; border: none; font-size: clamp(14px, 1.45vw, 30px); padding: 12px; color: #d2e3f3; }
+.video-placeholder small, .photo-placeholder small { font-size: .65em; color: #9bb6cf; }
+@media (max-height: 800px) {
+  .header { height: 60px; padding: 6px 16px; }
+  .logo { height: 40px; }
+  .location, .time { font-size: 20px; }
+  .layout { height: calc(100% - 60px); }
+  .ticker { height: 42px; font-size: 22px; }
+  .screen-safe { height: calc(100vh - 42px); }
+  .status { bottom: 48px; font-size: 10px; }
+}
+@media (max-aspect-ratio: 5/4) {
+  body { height: auto; overflow: auto; }
+  .screen-safe { height: auto; padding-bottom: 80px; overflow: visible; }
+  .burn-in-shift { animation: none; }
+  .header { height: auto; flex-wrap: wrap; gap: 6px; }
+  .logo-wrap { gap: 10px; }
+  .location, .time { font-size: 16px; }
+  .logo { height: 32px; }
+  .layout { height: auto; grid-template-columns: 1fr; }
+  .metrics-grid { min-height: 180px; }
+  .photo-panel { min-height: 260px; }
+  .right-column { grid-template-rows: auto auto; }
+}
+
 </style>
 </head>
 
@@ -402,20 +477,30 @@ body {
     </header>
 
     <main class="layout">
-
-      <section class="panel news-panel">
-        <div class="panel-title">Weekly News</div>
-        <div class="news-box" id="videoBox">
-          <div class="video-placeholder">
-            Weekly YouTube video<br><br>
-            Add video URL later from form
-          </div>
+      <section class="panel operations-panel" aria-label="Live Operations preview">
+        <div class="operations-heading">
+          <div class="panel-title">Live Operations</div>
+          <div class="demo-label">DEMO DATA</div>
         </div>
+        <div class="metrics-grid">
+            <div class="metric"><div class="metric-label">Calls today</div><div class="metric-value ">184</div></div>
+            <div class="metric"><div class="metric-label">Calls waiting</div><div class="metric-value warning">3</div></div>
+            <div class="metric"><div class="metric-label">Answer rate</div><div class="metric-value good">96.2%</div></div>
+            <div class="metric"><div class="metric-label">Jobs booked</div><div class="metric-value ">127</div></div>
+            <div class="metric"><div class="metric-label">Booking rate</div><div class="metric-value good">82.5%</div></div>
+            <div class="metric"><div class="metric-label">Missed calls</div><div class="metric-value warning">7</div></div>
+        </div>
+        <div class="revenue-card">
+          <div class="metric-label">Today's revenue</div>
+          <div class="revenue-value">$84,250</div>
+          <div class="goal-track" role="progressbar" aria-label="Daily revenue goal, sample data" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76.6"><div class="goal-fill"></div></div>
+          <div class="revenue-footer"><span>76.6% of daily goal</span><span>$110,000 goal</span></div>
+        </div>
+        <div class="operations-note">Illustrative figures only · Dialpad and ServiceTitan not connected</div>
       </section>
-
       <section class="right-column">
-
-        <section class="panel weather-panel">
+        <div class="right-top">
+          <section class="panel weather-panel">
           <div class="panel-title">Weather</div>
 
           <div class="weather-main">
@@ -430,20 +515,24 @@ body {
 
           <div class="forecast-strip" id="weekGrid"></div>
         </section>
-
+          <section class="panel news-panel">
+        <div class="panel-title">Weekly News</div>
+        <div class="news-box" id="videoBox">
+          <div class="video-placeholder">
+            Weekly video<br><small>No video configured</small>
+          </div>
+        </div>
+      </section>
+        </div>
         <section class="panel photo-panel">
           <div class="panel-title">Company Photos</div>
           <div class="photo-box" id="photoBox">
             <div class="photo-placeholder">
-              Photo rotation placeholder<br><br>
-              Supports 30+ images<br>
-              fading every 3 seconds
+              Company photo slideshow<br><small>No photos configured</small>
             </div>
           </div>
         </section>
-
       </section>
-
     </main>
 
   </div>
