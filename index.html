@@ -25,6 +25,7 @@ const sample = {
   
 };
 </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090828;color:#fafaff;font:1.55vw/1.12 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -70,6 +71,17 @@ figure{position:relative}figcaption{position:absolute;top:0;left:0;background:#1
 #currentCondition{max-width:12vw;text-overflow:ellipsis;overflow:hidden}
 
 header .logo{display:block;width:14vw;height:5.2vh;object-fit:contain;background:#fff;color:#112b49;padding:.25vh .55vw;flex:none}
+/* Wallboard typography. Keep the existing large numeric readouts. */
+:root{--board-type:"Barlow Semi Condensed","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
+header,article,.panel>div,th,td:first-child,figcaption,.day-name,footer{
+  font-family:var(--board-type);font-weight:500
+}
+article,.panel>div,th,figcaption,header>span:first-of-type{
+  font-weight:600;letter-spacing:.025em;text-transform:uppercase
+}
+article strong{font-family:"Segoe UI",Arial,sans-serif;text-transform:none;font-weight:300}
+header>span:first-of-type{font-weight:700;font-size:1.6vw}
+#message .badge{font-weight:700}
 </style>
 </head>
 <body>
@@ -548,7 +560,7 @@ function draw(){
  c.width=w*r;c.height=h*r;
  const g=c.getContext('2d');g.scale(r,r);
  const unit=w/100;
- g.font=2*unit+'px Arial';g.fillStyle='#fafaff';
+ g.font='500 '+2*unit+'px "Barlow Semi Condensed", Arial';g.fillStyle='#fafaff';
  if(!current?.trend.length){g.fillText('Hourly data unavailable',0,h/2);return}
  const {trend,goal}=current;
  const top=Math.ceil(Math.max(goal,...trend.map(p=>p[1]),1)/6000)*6000;
@@ -607,6 +619,7 @@ if(YOUTUBE_EMBED_URL){
 getWeather();loadAnnouncements();
 setInterval(getWeather,600000);setInterval(loadAnnouncements,300000);
 tick();setInterval(tick,1000);window.addEventListener('resize',draw);
+if(document.fonts) document.fonts.ready.then(draw);
 if(feed){document.querySelectorAll('strong').forEach(e=>e.textContent='—');update()}else show(sample);
 </script>
 </body></html>
