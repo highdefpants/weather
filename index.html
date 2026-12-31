@@ -27,7 +27,8 @@ const sample = {
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090828;color:#fafaff;font:1.55vw/1.12 "Manrope",Arial,sans-serif;font-variant-numeric:tabular-nums}
-main{height:100vh;display:grid;padding:0 .55vw;gap:.55vw;grid-template-rows:6fr 70fr 17fr 6fr;grid-template-columns:2.04fr 1fr}
+html,body{overflow:hidden}
+main{height:calc(100vh - 10px);margin:5px;animation:pixelOrbit 600s linear infinite;display:grid;padding:0 .55vw;gap:.55vw;grid-template-rows:6fr 70fr 17fr 6fr;grid-template-columns:2.04fr 1fr}
 header,footer,.stats{grid-column:1/-1}
 header,footer{display:flex;align-items:center;padding:0 1.2vw;gap:1.6vw}
 header{font-size:1.65vw}#status{margin-right:auto;color:#ffda86;font-size:1.13vw}
@@ -54,7 +55,7 @@ i:empty{display:none}
 #fill{height:100%;width:0;background:#50dce9}
 .panel table{font-size:1.72vw}
 table{width:100%;border-collapse:collapse;font-size:1.43vw;text-align:right}
-th,td{border-top:1px solid #9899b4;padding:0 .75vw}
+th,td{border-top:1px solid #626487;padding:0 .75vw}
 th{font-size:1.28vw;font-weight:500}
 td:first-child,th:first-child{text-align:left}
 td:nth-child(2),th:nth-child(2){text-align:center}
@@ -88,16 +89,26 @@ article{grid-template-columns:minmax(0,1fr)}
   background:#252653;color:#c4d0eb;
   font:400 1.35vw/1.15 "Manrope",Arial,sans-serif;
   letter-spacing:normal;text-transform:none;
-  padding-block:.37vw;border-top:0;border-bottom:1px solid #414674;
+  padding-block:.37vw;border-top:0;border-bottom:1px solid #393e68;
 }
 article{padding:0;gap:0;grid-template-rows:auto minmax(0,1fr);align-content:stretch}
 .metric-heading{display:block;padding-inline:1.5vw;white-space:nowrap}
 article strong{align-self:center;padding-inline:1.5vw;line-height:1}
 article.alert{outline-offset:-.2vw}
+@keyframes pixelOrbit{
+  0%,100%{transform:translate(0,0)}
+  15%{transform:translate(5px,3px)}
+  35%{transform:translate(-2px,5px)}
+  55%{transform:translate(-5px,-2px)}
+  75%{transform:translate(2px,-5px)}
+  90%{transform:translate(4px,-1px)}
+}
+#photoBreak{position:fixed;inset:0;z-index:4;width:100%;height:100%;object-fit:cover;background:#090828}
+#photoBreak[hidden]{display:none}
 </style>
 </head>
 <body>
-<div id="dimOverlay"></div><main>
+<img id="photoBreak" alt="" hidden><div id="dimOverlay"></div><main>
 <header><img class="logo" src="https://wg.scene7.com/is/image/wrenchgroup/updated-2023-logo-pl23wi001wg?fmt=png-alpha" alt="Plumbline Services"><span id="status"></span><span>Centennial, CO</span><span><span id="currentIcon"></span> <span id="currentTemp"></span></span><span id="currentCondition"></span><time id="time"></time></header>
 <section>
 <div class="pair"><article><span class="metric-heading">Today’s revenue</span><strong id="revenue"></strong></article><article><span class="metric-heading">Goal</span><strong id="goal"></strong></article></div>
@@ -566,7 +577,26 @@ const put=(id,v)=>$(id).textContent=v;
 const money=v=>'$'+v.toLocaleString('en-US',{maximumFractionDigits:0});
 const time=v=>new Date(v).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Denver'});
 let current,failed=false;
+const breakStart=Date.now();
+const breakInterval=30*60*1000, breakDuration=30000;
+function updatePhotoBreak(now){
+  const elapsed=now-breakStart;
+  const cycle=Math.floor(elapsed/breakInterval);
+  const phase=elapsed%breakInterval;
+  const photo=$('photoBreak');
+  const busy=feed && (!current || failed || current.waiting>0 ||
+    now-Date.parse(current.updatedAt)>staleMinutes*60000);
+  if(cycle<1 || phase>=breakDuration || busy){
+    photo.hidden=true;
+    return;
+  }
+  const index=((cycle-1)*2+Math.floor(phase/15000))%Math.max(1,slides.length);
+  const src=slides[index]?.src||defaultPhoto;
+  if(photo.getAttribute('src')!==src)photo.src=src;
+  photo.hidden=!(photo.complete && photo.naturalWidth>0);
+}
 function tick(){
+  updatePhotoBreak(Date.now());
   updateClock();
   put('status',!feed?'':!current?(failed?'Feed offline':'Connecting'):
     (failed||Date.now()-Date.parse(current.updatedAt)>staleMinutes*60000?'Stale • ':'Updated ')+time(current.updatedAt));
