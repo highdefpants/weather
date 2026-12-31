@@ -66,11 +66,12 @@ figure{position:relative}figcaption{position:absolute;top:0;left:0;background:#1
 .day-icon{display:inline}.day-temp{display:inline;font-size:1.25vw}.day-condition{display:none}
 #currentCondition{max-width:12vw;text-overflow:ellipsis;overflow:hidden}
 #message{flex:none;white-space:nowrap}
+header .logo{display:block;width:14vw;height:5.2vh;object-fit:contain;background:#fff;color:#112b49;padding:.25vh .55vw;flex:none}
 </style>
 </head>
 <body>
 <div id="dimOverlay"></div><main>
-<header>Plumbline Services &nbsp; / &nbsp; Operations <span id="status"></span><span>Centennial, CO</span><span><span id="currentIcon"></span> <span id="currentTemp"></span></span><span id="currentCondition"></span><time id="time"></time></header>
+<header><img class="logo" src="https://wg.scene7.com/is/image/wrenchgroup/updated-2023-logo-pl23wi001wg?fmt=png-alpha" alt="Plumbline Services"><span>Operations</span><span id="status"></span><span>Centennial, CO</span><span><span id="currentIcon"></span> <span id="currentTemp"></span></span><span id="currentCondition"></span><time id="time"></time></header>
 <section>
 <div class="pair"><article>Today’s revenue<strong id="revenue"></strong></article><article>Goal<strong id="goal"></strong></article></div>
 <div class="panel"><div>Today’s cumulative revenue</div><canvas id="chart" aria-label="Cumulative revenue by hour"></canvas>
