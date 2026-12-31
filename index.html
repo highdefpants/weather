@@ -25,11 +25,10 @@ const sample = {
   
 };
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090828;color:#fafaff;font:1.55vw/1.12 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:#090828;color:#fafaff;font:1.55vw/1.12 "Manrope",Arial,sans-serif;font-variant-numeric:tabular-nums}
 main{height:100vh;display:grid;padding:0 .55vw;gap:.55vw;grid-template-rows:6fr 70fr 17fr 6fr;grid-template-columns:2.04fr 1fr}
 header,footer,.stats{grid-column:1/-1}
 header,footer{display:flex;align-items:center;padding:0 1.2vw;gap:1.6vw}
@@ -41,10 +40,10 @@ section{grid-template-rows:21fr 79fr}
 .stats{grid-template-columns:repeat(5,1fr)}
 article,.panel,figure{margin:0;background:linear-gradient(115deg,#1c1b4d,#171640)}
 article{padding:.6vw 1.5vw;align-content:center;position:relative;gap:.35vw}
-article strong{font-size:min(4.8vw,9vh);font-weight:300;letter-spacing:-.15vw;white-space:nowrap}
+article strong{font-size:min(4.8vw,9vh);font-weight:400;letter-spacing:-.15vw;white-space:nowrap}
 .side strong{font-size:min(4vw,7.8vh)}
 .alert{outline:.2vw solid #ff7069;outline-offset:-.5vw}
-i{display:inline-grid;place-items:center;font:700 1.65vw Arial;border-radius:50%;width:2.45vw;height:2.45vw;background:#ff535b;position:absolute;right:1vw;bottom:1.3vw}
+i{display:inline-grid;place-items:center;font:600 1.65vw "Manrope",Arial,sans-serif;border-radius:50%;width:2.45vw;height:2.45vw;background:#ff535b;position:absolute;right:1vw;bottom:1.3vw}
 .good{background:#00e681;color:#052b29}
 i:empty{display:none}
 .panel{display:grid;grid-template-rows:9% 55% 36%;padding:.65vw 1.65vw .35vw;min-height:0}
@@ -72,17 +71,13 @@ figure{position:relative}figcaption{position:absolute;top:0;left:0;background:#1
 #currentCondition{max-width:12vw;text-overflow:ellipsis;overflow:hidden}
 
 header .logo{display:block;width:14vw;height:5.2vh;object-fit:contain;background:#fff;color:#112b49;padding:.25vh .55vw;flex:none}
-/* Wallboard typography. Keep the existing large numeric readouts. */
-:root{--board-type:"Barlow Semi Condensed","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
-header,article,.panel>div,th,td:first-child,figcaption,.day-name,footer{
-  font-family:var(--board-type);font-weight:500
-}
-article,.panel>div,th,figcaption,header>span:first-of-type{
-  font-weight:600;letter-spacing:.025em;text-transform:uppercase
-}
-article strong{font-family:"Segoe UI",Arial,sans-serif;text-transform:none;font-weight:300}
-header>span:first-of-type{font-weight:700;font-size:1.6vw}
-#message .badge{font-weight:700}
+/* Keep all text in Manrope, with emphasis by weight. */
+header{gap:1.2vw;font-size:1.28vw}
+header>span:first-of-type,.panel>div,figcaption{font-weight:600}
+header>span:first-of-type{font-size:1.55vw}
+footer{font-weight:500}
+article strong{width:max-content;min-width:0;letter-spacing:-.03em}
+article{grid-template-columns:minmax(0,1fr)}
 /* Give the department headings their own band below the hourly axis. */
 .panel table{margin-top:.38vw}
 .panel thead th,.metric-heading{
@@ -565,15 +560,27 @@ const time=v=>new Date(v).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-d
 let current,failed=false;
 function tick(){
   updateClock();
-  put('status',!feed?'DEMO METRICS':!current?(failed?'FEED OFFLINE':'CONNECTING'):
-    (failed||Date.now()-Date.parse(current.updatedAt)>staleMinutes*60000?'STALE • ':'Updated ')+time(current.updatedAt));
+  put('status',!feed?'Demo metrics':!current?(failed?'Feed offline':'Connecting'):
+    (failed||Date.now()-Date.parse(current.updatedAt)>staleMinutes*60000?'Stale • ':'Updated ')+time(current.updatedAt));
+}
+function fitReadouts(){
+ for(const value of document.querySelectorAll('article strong')){
+   value.style.fontSize='';
+   const card=value.parentElement, icon=card.querySelector('i:not(:empty)');
+   const room=card.clientWidth-(icon?icon.offsetWidth:0);
+   const pad=parseFloat(getComputedStyle(value).paddingLeft)*2;
+   if(value.offsetWidth>room && room>pad){
+     value.style.fontSize=Math.floor(parseFloat(getComputedStyle(value).fontSize)*(room-pad)/(value.offsetWidth-pad))+'px';
+   }
+ }
 }
 function draw(){
+ fitReadouts();
  const c=$('chart'),w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;
  c.width=w*r;c.height=h*r;
  const g=c.getContext('2d');g.scale(r,r);
  const unit=w/100;
- g.font='500 '+2*unit+'px "Barlow Semi Condensed", Arial';g.fillStyle='#fafaff';
+ g.font='400 '+1.88*unit+'px "Manrope", Arial';g.fillStyle='#fafaff';
  if(!current?.trend.length){g.fillText('Hourly data unavailable',0,h/2);return}
  const {trend,goal}=current;
  const top=Math.ceil(Math.max(goal,...trend.map(p=>p[1]),1)/6000)*6000;
@@ -583,7 +590,7 @@ function draw(){
  g.textAlign='right';
  for(let j=0;j<=6;j++){let v=j*top/6;line(X(start),Y(v),X(end),Y(v),'#717398');g.fillText(money(v),9*unit,Y(v)+.65*unit)}
  g.textAlign='center';
- for(let t=start;t<=end;t+=Math.ceil((end-start)/7))g.fillText((t%12||12)+(t%24<12?' AM':' PM'),X(t),h-unit);
+ for(let t=start;t<=end;t+=Math.ceil((end-start)/7))g.fillText((t%12||12)+(t%24<12?' AM':' PM'),Math.min(X(t),w-3.6*unit),h-unit);
  g.setLineDash([4,5]);line(X(start),Y(goal),X(end),Y(goal),'white');g.setLineDash([]);
  g.textAlign='right';g.fillText('Goal '+money(goal),X(end),Y(goal)-unit);
  g.beginPath();g.moveTo(X(trend[0][0]),Y(trend[0][1]));
