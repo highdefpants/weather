@@ -84,32 +84,36 @@ header>span:first-of-type{font-weight:700;font-size:1.6vw}
 #message .badge{font-weight:700}
 /* Give the department headings their own band below the hourly axis. */
 .panel table{margin-top:.38vw}
-.panel thead th{
+.panel thead th,.metric-heading{
   background:#303267;color:#88efff;
   font:700 1.09vw/1.15 Arial,Helvetica,sans-serif;
   letter-spacing:.095em;text-transform:uppercase;
   padding-block:.37vw;border-top:0;border-bottom:2px solid #46cddd;
 }
+article{padding:0;gap:0;grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+.metric-heading{display:block;padding-inline:1.5vw;white-space:nowrap}
+article strong{align-self:center;padding-inline:1.5vw;line-height:1}
+article.alert{outline-offset:-.2vw}
 </style>
 </head>
 <body>
 <div id="dimOverlay"></div><main>
 <header><img class="logo" src="https://wg.scene7.com/is/image/wrenchgroup/updated-2023-logo-pl23wi001wg?fmt=png-alpha" alt="Plumbline Services"><span>Operations</span><span id="status"></span><span>Centennial, CO</span><span><span id="currentIcon"></span> <span id="currentTemp"></span></span><span id="currentCondition"></span><time id="time"></time></header>
 <section>
-<div class="pair"><article>Today’s revenue<strong id="revenue"></strong></article><article>Goal<strong id="goal"></strong></article></div>
+<div class="pair"><article><span class="metric-heading">Today’s revenue</span><strong id="revenue"></strong></article><article><span class="metric-heading">Goal</span><strong id="goal"></strong></article></div>
 <div class="panel"><div>Today’s cumulative revenue</div><canvas id="chart" aria-label="Cumulative revenue by hour"></canvas>
 <table><thead><tr><th>Department</th><th>Booked</th><th>Revenue</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
 <div class="side">
-<div class="pair"><article id="queue">Calls waiting<strong id="waiting"></strong><i id="warn"></i></article><article>Longest wait<strong id="wait"></strong></article></div>
+<div class="pair"><article id="queue"><span class="metric-heading">Calls waiting</span><strong id="waiting"></strong><i id="warn"></i></article><article><span class="metric-heading">Longest wait</span><strong id="wait"></strong></article></div>
 <figure><img id="photo" alt="Plumbline Services fleet"><figcaption id="caption"></figcaption><div id="weekGrid"></div><span hidden id="weatherStatus"></span><span hidden id="currentDetails"></span></figure>
 </div>
 <div class="stats">
-<article>Calls today<strong id="calls"></strong></article>
-<article>Answer rate<strong id="answer"></strong><i class="good" id="check"></i></article>
-<article>Jobs booked<strong id="booked"></strong></article>
-<article>Booking rate<strong id="booking"></strong></article>
-<article>Missed calls<strong id="missed"></strong><i id="miss"></i></article>
+<article><span class="metric-heading">Calls today</span><strong id="calls"></strong></article>
+<article><span class="metric-heading">Answer rate</span><strong id="answer"></strong><i class="good" id="check"></i></article>
+<article><span class="metric-heading">Jobs booked</span><strong id="booked"></strong></article>
+<article><span class="metric-heading">Booking rate</span><strong id="booking"></strong></article>
+<article><span class="metric-heading">Missed calls</span><strong id="missed"></strong><i id="miss"></i></article>
 </div>
 <footer><div id="message"></div></footer>
 </main>
