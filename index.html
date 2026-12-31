@@ -54,18 +54,21 @@ td:first-child,th:first-child{text-align:left}
 td:nth-child(2),th:nth-child(2){text-align:center}
 figure{overflow:hidden}img{width:100%;height:71%;object-fit:cover;display:block}
 figcaption{padding:.95vw 1.15vw}
-footer{overflow:hidden;white-space:nowrap}
-#message{display:inline-block}
-.scroll{animation:move 24s linear infinite}
-@keyframes move{from{transform:translateX(98vw)}to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.scroll{animation:none}}
+footer{overflow:hidden;min-width:0;min-height:0;justify-content:center}
+#message{width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.09}
+#message .badge{color:#57eaf4;font-weight:600}
+#message.pop{animation:popUp .36s ease-out both}
+#message.fade{animation:fadeAway .4s ease-in both}
+@keyframes popUp{from{opacity:0;transform:translateY(6vh)}to{opacity:1;transform:none}}
+@keyframes fadeAway{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#message.pop{animation:none}#message.fade{animation:none;opacity:0}}
 #dimOverlay.active{position:fixed;inset:0;background:#0005;pointer-events:none;z-index:5}
 header{font-size:1.42vw;white-space:nowrap}
 figure{position:relative}figcaption{position:absolute;top:0;left:0;background:#100f35d9;font-size:1.2vw;padding:.45vw .8vw}
 #weekGrid{display:flex;align-items:center;justify-content:space-around;height:29%;text-align:center;font-size:1.1vw}
 .day-icon{display:inline}.day-temp{display:inline;font-size:1.25vw}.day-condition{display:none}
 #currentCondition{max-width:12vw;text-overflow:ellipsis;overflow:hidden}
-#message{flex:none;white-space:nowrap}
+
 header .logo{display:block;width:14vw;height:5.2vh;object-fit:contain;background:#fff;color:#112b49;padding:.25vh .55vw;flex:none}
 </style>
 </head>
@@ -401,11 +404,34 @@ function findColumn(headers, possibleNames) {
   return -1;
 }
 
-function setTickerMessage(html, shouldScroll) {
-  const ticker = document.getElementById("message");
-
-  ticker.innerHTML = html;
-  ticker.classList.toggle("scroll", shouldScroll || ticker.scrollWidth>innerWidth*.94);
+let tickerKey='', tickerTimer;
+function setTickerMessage(items) {
+  const el=document.getElementById('message');
+  const list=Array.isArray(items)?items:[items];
+  const key=JSON.stringify(list);
+  if(key===tickerKey)return;
+  tickerKey=key;
+  clearTimeout(tickerTimer);
+  let i=0;
+  function next(){
+    el.className='';
+    el.innerHTML=list[i];
+    el.style.fontSize='';
+    let size=parseFloat(getComputedStyle(el).fontSize);
+    while(el.offsetHeight>el.parentElement.clientHeight && size>10){
+      el.style.fontSize=(--size)+'px';
+    }
+    if(!Array.isArray(items))return;
+    el.className='pop';
+    tickerTimer=setTimeout(()=>{
+      el.className='fade';
+      tickerTimer=setTimeout(()=>{
+        i=(i+1)%list.length;
+        next();
+      },1400);
+    },5360);
+  }
+  next();
 }
 
 async function loadAnnouncements() {
@@ -497,14 +523,8 @@ async function loadAnnouncements() {
       }
 
       return `<span class="badge">${safeTitle || safeMessage}</span>`;
-    }).join("&nbsp;&nbsp; • &nbsp;&nbsp;");
-
-    const plainTextLength = activeAnnouncements
-      .map(item => `${item.title}: ${item.message}`)
-      .join(" • ")
-      .length;
-
-    setTickerMessage(tickerHtml, activeAnnouncements.length > 1 || plainTextLength > 70);
+    });
+    setTickerMessage(tickerHtml);
 
   } catch (err) {
     console.error(err);
